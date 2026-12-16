@@ -69,7 +69,7 @@ function ResultsDashboard({ report, sourceCode }: ResultsDashboardProps) {
     const selectedRange: SourceRange | null =
         selectedHint?.sourceRange ?? null;
 
-    const totalMethods = methods.length;
+    
 
     function handleMethodSelect(key: string) {
         setSelectedMethodKey(key);

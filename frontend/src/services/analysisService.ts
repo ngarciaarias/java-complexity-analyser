@@ -1,11 +1,12 @@
 
 import type { AnalysisReport } from '../types/analysis';
 
+import {apiUrl} from "../api";
 export async function analyzeFile(file: File): Promise<AnalysisReport> {
   const formData = new FormData();
   formData.append('file', file);
 
-  const response = await fetch('/api/analysis', {
+  const response = await fetch(apiUrl('/api/analysis'), {
     method: 'POST',
     body: formData,
   });

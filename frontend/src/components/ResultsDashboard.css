@@ -1,0 +1,493 @@
+
+/* =========================================
+   OVERALL DASHBOARD LAYOUT
+========================================= */
+
+.dashboard-layout {
+  display: grid;
+  grid-template-columns: 270px minmax(0, 1fr);
+  width: 100%;
+  max-width: 1500px;
+  height: calc(100vh - 48px);
+  margin: 24px auto;
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid #e2e5e9;
+  border-radius: 12px;
+  box-shadow: 0 3px 14px rgba(0, 0, 0, 0.05);
+  color: #252a32;
+}
+
+/* =========================================
+   LEFT SIDEBAR
+========================================= */
+
+.dashboard-sidebar {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #ffffff;
+  border-right: 1px solid #e5e7eb;
+}
+
+.sidebar-section {
+  padding: 22px 16px;
+}
+
+.sidebar-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-bottom: 16px;
+}
+
+.sidebar-heading h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 650;
+  color: #252a32;
+}
+
+.sidebar-heading > span {
+  color: #858b94;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* =========================================
+   METHOD LIST
+========================================= */
+
+.method-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  max-height: 32vh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-right: 5px;
+  scrollbar-width: thin;
+  scrollbar-color: #c5cbd3 transparent;
+}
+
+.method-item {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 11px 10px;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.method-item:hover {
+  background: #f6f8fa;
+  border-color: #e1e6ed;
+}
+
+.method-item.selected {
+  background: #edf5ff;
+  border-color: #a8c9f2;
+}
+
+.method-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: #303640;
+  overflow-wrap: anywhere;
+}
+
+.method-item.selected .method-name {
+  color: #245ca8;
+}
+
+.method-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.complexity-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 8px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.complexity-badge.high {
+  background: #fde8e8;
+  color: #c93636;
+}
+
+.complexity-badge.medium {
+  background: #fff0df;
+  color: #bd6b18;
+}
+
+.complexity-badge.low {
+  background: #e3f6eb;
+  color: #23834d;
+}
+
+.method-class {
+  color: #858b94;
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+
+/* =========================================
+   REFACTORING HINTS SIDEBAR
+========================================= */
+
+.hints-sidebar-section {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  margin-top: 8px;
+  border-top: 1px solid #e3e5e8;
+}
+
+.hints-sidebar-section .sidebar-heading {
+  flex-shrink: 0;
+  margin-bottom: 12px;
+}
+
+.hint-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+
+  /* Independent scrolling */
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  padding-right: 5px;
+
+  scrollbar-width: thin;
+  scrollbar-color: #c5cbd3 transparent;
+}
+
+.hint-item {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  width: 100%;
+  gap: 5px;
+  padding: 11px 9px;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.hint-item:hover {
+  background: #f6f8fa;
+  border-color: #e1e6ed;
+}
+
+.hint-item.selected {
+  background: #edf5ff;
+  border-color: #a8c9f2;
+}
+
+.hint-title {
+  font-size: 12px;
+  font-weight: 650;
+  color: #303640;
+}
+
+.hint-item.selected .hint-title {
+  color: #245ca8;
+}
+
+.hint-description {
+  color: #646b75;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.hint-location {
+  color: #9298a1;
+  font-size: 11px;
+}
+
+/* Scrollbar styling */
+
+.method-list::-webkit-scrollbar,
+.hint-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.method-list::-webkit-scrollbar-thumb,
+.hint-list::-webkit-scrollbar-thumb {
+  background: #c5cbd3;
+  border-radius: 10px;
+}
+
+.method-list::-webkit-scrollbar-thumb:hover,
+.hint-list::-webkit-scrollbar-thumb:hover {
+  background: #9ba3ad;
+}
+
+/* =========================================
+   MAIN WORKSPACE
+========================================= */
+
+.dashboard-main {
+  min-width: 0;
+  min-height: 0;
+  padding: 28px;
+  overflow-y: auto;
+  background: #f7f8fa;
+}
+
+.workspace-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 20px;
+}
+
+.workspace-header h1 {
+  margin: 0 0 6px;
+  color: #252a32;
+  font-size: 22px;
+  font-weight: 650;
+}
+
+.workspace-header p {
+  margin: 0;
+  color: #858b94;
+  font-size: 13px;
+}
+
+/* =========================================
+   METHOD METRIC CARDS
+========================================= */
+
+.metric-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.metric-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 92px;
+  padding: 15px 16px;
+  background: #ffffff;
+  border: 1px solid #eceef1;
+  border-radius: 9px;
+}
+
+.metric-label {
+  color: #858b94;
+  font-size: 12px;
+}
+
+.metric-value {
+  font-size: 23px;
+  line-height: 1;
+  font-weight: 650;
+}
+
+.complexity-value {
+  color: #d13b3b;
+}
+
+.nesting-value {
+  color: #d28a1c;
+}
+
+.hints-value {
+  color: #536f9c;
+}
+
+/* =========================================
+   ADDITIONAL METHOD METRICS
+========================================= */
+
+.additional-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+  margin: 0 0 26px;
+  color: #858b94;
+  font-size: 12px;
+}
+
+.additional-metrics strong {
+  color: #444b55;
+  font-weight: 650;
+}
+
+/* =========================================
+   SOURCE CODE VIEWER
+========================================= */
+
+.source-section {
+  min-width: 0;
+}
+
+.source-section-heading {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+  margin-bottom: 12px;
+}
+
+.source-section-heading h2 {
+  margin: 0;
+  color: #454c56;
+  font-size: 13px;
+  font-weight: 650;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.source-section-heading span {
+  color: #9298a1;
+  font-size: 12px;
+}
+
+.source-instruction,
+.source-notice {
+  margin: 0 0 10px;
+  color: #858b94;
+  font-size: 12px;
+}
+
+.source-notice {
+  color: #93631b;
+}
+
+/* =========================================
+   EMPTY STATES
+========================================= */
+
+.empty-state {
+  margin: 8px 0;
+  color: #9298a1;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.workspace-empty {
+  display: grid;
+  place-content: center;
+  min-height: 400px;
+  text-align: center;
+  color: #858b94;
+}
+
+.workspace-empty h2 {
+  margin: 0 0 8px;
+  color: #454c56;
+  font-size: 18px;
+}
+
+.workspace-empty p {
+  margin: 0;
+  font-size: 13px;
+}
+
+/* =========================================
+   RESPONSIVE LAYOUT
+========================================= */
+
+@media (max-width: 800px) {
+  .dashboard-layout {
+    grid-template-columns: 220px minmax(0, 1fr);
+    margin: 12px auto;
+    height: calc(100vh - 24px);
+  }
+
+  .dashboard-main {
+    padding: 20px;
+  }
+
+  .sidebar-section {
+    padding: 18px 12px;
+  }
+}
+
+@media (max-width: 620px) {
+  .dashboard-layout {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    min-height: 100vh;
+    margin: 0;
+    border-radius: 0;
+    overflow: visible;
+  }
+
+  .dashboard-sidebar {
+    height: auto;
+    overflow: visible;
+    border-right: none;
+    border-bottom: 1px solid #e5e7eb;
+  }
+
+  .method-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-height: 250px;
+  }
+
+  .hints-sidebar-section {
+    flex: none;
+    max-height: 300px;
+  }
+
+  .hint-list {
+    flex: 1;
+    min-height: 0;
+  }
+
+  .dashboard-main {
+    padding: 18px 14px;
+    overflow: visible;
+  }
+}
+
+@media (max-width: 400px) {
+  .metric-grid {
+    gap: 6px;
+  }
+
+  .metric-card {
+    padding: 12px 10px;
+  }
+
+  .metric-value {
+    font-size: 20px;
+  }
+
+  .method-list {
+    grid-template-columns: 1fr;
+  }
+}

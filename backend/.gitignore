@@ -1,0 +1,12 @@
+target/
+.idea
+.vscode/
+docs
+golden
+.postman
+postman
+*.iml
+.vscode/settings.json
+samples/test.json
+samples/test2.json
+samples/invalid-samples/README.md
